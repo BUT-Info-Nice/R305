@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R305 · Entraînement QCM 03</title>
+<style>
+:root{--ink:#182b32;--muted:#53676d;--line:#d7e1df;--paper:#f4f6f1;--green:#126454;--lime:#e5f3bb;--bad:#a32f34}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}header{background:var(--ink);color:white;padding:38px max(24px,calc((100% - 1120px)/2));}header small{color:#cae7bd;letter-spacing:.16em;font-weight:700}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:8px 0}header p{color:#d5e0e0;max-width:710px;margin:0}.layout{max-width:1168px;margin:32px auto;padding:0 24px;display:grid;grid-template-columns:260px 1fr;gap:28px}aside{align-self:start;position:sticky;top:24px}.panel,.question,.results{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.panel h2{font-size:18px;margin:0 0 8px}.meta{color:var(--muted);font-size:14px}.progress{height:8px;background:#e5ebe8;border-radius:20px;overflow:hidden;margin:16px 0}.progress span{display:block;height:100%;background:var(--green);transition:width .2s}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:18px}nav a{display:grid;place-items:center;text-decoration:none;color:var(--ink);background:#f0f4f1;border:1px solid var(--line);border-radius:7px;min-height:36px;font-size:13px}nav a.done{background:var(--lime);border-color:#9db36d}nav a.wrong{background:#fce8e7;border-color:#d58f90}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--green);border-radius:10px;padding:12px 18px;background:var(--green);color:white}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #cd850e;outline-offset:3px}.question{margin-bottom:18px;scroll-margin-top:20px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:700;font-size:18px;width:100%;padding:0;margin-bottom:14px}.eyebrow{display:block;font-size:12px;color:var(--green);font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}label{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-top:9px;cursor:pointer;background:#fcfdfb}label:hover{border-color:#80a393}label:has(input:checked){background:#eaf4ed;border-color:var(--green)}input{margin:6px 0 0;accent-color:var(--green);flex-shrink:0}label.correct{border-color:var(--green);background:#e9f5e9}label.incorrect{border-color:var(--bad);background:#fceeed}.feedback{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.feedback strong.good{color:var(--green)}.feedback strong.bad{color:var(--bad)}.feedback p{margin:5px 0;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.notice{color:var(--muted);font-size:14px}.error{color:var(--bad);font-weight:650}.results{margin-bottom:24px;scroll-margin-top:20px;border-top:5px solid var(--green)}.score{font-size:48px;font-weight:800;letter-spacing:-.06em;line-height:1.2;margin:12px 0}.results h2{margin:0}textarea{display:block;resize:vertical;min-height:200px;width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;font:13px/1.6 ui-monospace,monospace;background:#f7f9f5;color:var(--ink)}table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line)}[hidden]{display:none!important}footer{max-width:1120px;margin:24px auto 45px;padding:0 24px;color:var(--muted);font-size:13px}@media(max-width:760px){.layout{grid-template-columns:1fr;margin-top:20px;gap:18px}aside{position:static}.panel{padding:18px}nav{grid-template-columns:repeat(10,1fr);gap:5px}nav a{min-height:30px}.question{padding:20px}header{padding:28px 24px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><small>R305 / PROGRAMMATION SYSTÈME</small><h1>Le QCM, ciblé sur tes erreurs.</h1><p>Série 03 · 12 nouvelles questions sur les processus, les signaux, les threads et les tubes. Une seule bonne réponse par question, sans limite de temps.</p></header>
+<div class="layout"><aside><div class="panel"><h2>Ta progression</h2><div id="counter" class="meta" aria-live="polite">0 / 12 réponses</div><div class="progress" role="progressbar" aria-label="Questions répondues" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="bar" style="width:0%"></span></div><p class="meta">Réponds à tout, puis valide en bas. Les corrections restent masquées jusque-là.</p><nav aria-label="Aller à une question" id="nav"></nav><p class="notice">+1 par bonne réponse.<br>Aucun point négatif.<br>Aucune donnée envoyée.</p></div></aside>
+<main><section id="results" class="results" hidden tabindex="-1" aria-labelledby="result-title"></section><form id="quiz"><div id="questions"></div><p id="error" class="error" role="alert"></p><div class="actions"><button id="submit" type="submit">Terminer et voir mon score →</button></div><p class="notice">Entraînement basé sur les thèmes des CM1–CM5 et TD1–TD6 du dépôt. Ce n'est pas un sujet officiel. Garde cette page ouverte pendant la session : les réponses ne sont pas sauvegardées après rechargement.</p></form></main></div>
+<footer>À la fin, copie le bilan et colle-le dans la conversation : le score seul ne suffit pas à identifier tes erreurs. Aucun compte ni connexion nécessaires.</footer>
+<script>
+'use strict';
+const questions = [
+  {
+    "t": "Processus",
+    "q": "Après pid_t r = fork(), le programme entre dans la branche r > 0. Que sait-il ?",
+    "a": [
+      "Il est dans le processus père et r contient le PID du fils.",
+      "Il est dans le fils et r contient le PID du père.",
+      "La création du fils a échoué.",
+      "Il est forcément dans le fils."
+    ],
+    "c": 0,
+    "e": "Une valeur positive est retournée au père et représente le PID du fils créé ; 0 est retourné au fils et −1 indique un échec."
+  },
+  {
+    "t": "Processus",
+    "q": "Après un échec de fork, quel comportement est approprié ?",
+    "a": [
+      "Traiter l’erreur ; aucun nouveau fils n’a été créé par cet appel.",
+      "Utiliser la valeur −1 comme PID du fils créé.",
+      "Considérer que le code s’exécute dans le fils.",
+      "Appeler systématiquement wait sur le nouveau fils créé."
+    ],
+    "c": 0,
+    "e": "fork retourne −1 en cas d’échec et ne crée alors aucun fils. On peut notamment consulter errno pour diagnostiquer l’erreur."
+  },
+  {
+    "t": "Signaux",
+    "q": "Un administrateur veut demander à une application de se terminer proprement, en lui laissant la possibilité de nettoyer ses ressources. Quel signal convient le mieux ?",
+    "a": [
+      "SIGTERM.",
+      "SIGKILL.",
+      "SIGSTOP.",
+      "SIGCONT."
+    ],
+    "c": 0,
+    "e": "SIGTERM demande une terminaison et peut être intercepté pour effectuer un nettoyage. SIGKILL termine sans possibilité de gestion ; SIGSTOP suspend."
+  },
+  {
+    "t": "Signaux",
+    "q": "Quelle paire regroupe uniquement des signaux dont la réception ne peut pas être bloquée ?",
+    "a": [
+      "SIGKILL et SIGSTOP.",
+      "SIGINT et SIGTERM.",
+      "SIGSTOP et SIGTERM.",
+      "SIGKILL et SIGUSR1."
+    ],
+    "c": 0,
+    "e": "SIGKILL et SIGSTOP ne peuvent être ni interceptés, ni ignorés, ni bloqués. SIGINT, SIGTERM et SIGUSR1 peuvent être bloqués."
+  },
+  {
+    "t": "Signaux",
+    "q": "Sans gestionnaire ni disposition modifiée, quelle est l’action par défaut de SIGTERM ?",
+    "a": [
+      "Terminer le processus.",
+      "Suspendre le processus jusqu’à SIGCONT.",
+      "L’ignorer systématiquement.",
+      "Créer un nouveau thread."
+    ],
+    "c": 0,
+    "e": "Par défaut SIGTERM termine le processus. Il peut toutefois être intercepté, ignoré ou bloqué ; SIGSTOP, lui, provoque une suspension."
+  },
+  {
+    "t": "Threads",
+    "q": "Un thread de calcul est encore actif lorsque le thread principal exécute return 0 dans main. Quel résultat est garanti ?",
+    "a": [
+      "Le processus se termine, mettant fin aux threads restants.",
+      "Le calcul se poursuit dans un processus fils.",
+      "Le thread principal attend automatiquement le calcul.",
+      "Le calcul reprend après un redémarrage automatique."
+    ],
+    "c": 0,
+    "e": "Retourner de main termine le processus entier, pas seulement le thread principal. Les autres threads ne sont pas transformés en processus."
+  },
+  {
+    "t": "Threads",
+    "q": "Après avoir lancé un thread détaché, main appelle pthread_exit(NULL). Que peut faire ce thread détaché ?",
+    "a": [
+      "Continuer à s’exécuter tant que le processus reste en vie.",
+      "Devenir automatiquement un processus distinct.",
+      "Continuer seulement si main revient normalement.",
+      "Empêcher pthread_exit de terminer le thread principal."
+    ],
+    "c": 0,
+    "e": "pthread_exit termine le thread appelant ; les autres threads, même détachés, peuvent continuer. Le processus se termine lorsque tous ses threads ont terminé."
+  },
+  {
+    "t": "Threads",
+    "q": "Pour récupérer le résultat d’un thread joignable avant de quitter main, quelle stratégie convient ?",
+    "a": [
+      "Appeler pthread_join sur ce thread, puis retourner de main.",
+      "Retourner de main et lire son résultat plus tard.",
+      "Envoyer SIGKILL au thread puis récupérer son résultat.",
+      "Appeler fork pour transformer le thread en fils."
+    ],
+    "c": 0,
+    "e": "pthread_join attend le thread joignable et peut récupérer la valeur qu’il a retournée. Retourner de main avant cela termine le processus."
+  },
+  {
+    "t": "Threads",
+    "q": "Dans un programme multithread, quelle différence décrit correctement exit(0) et pthread_exit(NULL) ?",
+    "a": [
+      "exit termine le processus ; pthread_exit termine le thread appelant.",
+      "Les deux terminent uniquement le thread appelant.",
+      "Les deux terminent toujours immédiatement tous les threads.",
+      "exit termine uniquement le thread appelant ; pthread_exit termine le processus."
+    ],
+    "c": 0,
+    "e": "exit met fin au processus et à tous ses threads. pthread_exit termine seulement le thread appelant ; si c’est le dernier, le processus se termine aussi."
+  },
+  {
+    "t": "Tubes & IPC",
+    "q": "Un père reçoit des données envoyées par son fils sur un tube p. Après fork, quelles extrémités inutilisées doivent être fermées ?",
+    "a": [
+      "Le père ferme p[1] et le fils ferme p[0].",
+      "Le père ferme p[0] et le fils ferme p[1].",
+      "Le père et le fils ferment chacun p[0].",
+      "Le père et le fils ferment chacun p[1]."
+    ],
+    "c": 0,
+    "e": "Le père lecteur conserve p[0] et ferme p[1]. Le fils écrivain conserve p[1] et ferme p[0]."
+  },
+  {
+    "t": "Tubes & IPC",
+    "q": "Un père écrit vers un fils à travers un tube. Quelle paire d’appels correspond à leur rôle ?",
+    "a": [
+      "Le père utilise write(p[1], …) et le fils read(p[0], …).",
+      "Le père utilise write(p[0], …) et le fils read(p[1], …).",
+      "Le père utilise read(p[1], …) et le fils write(p[0], …).",
+      "Les deux utilisent write(p[0], …)."
+    ],
+    "c": 0,
+    "e": "p[0] est la lecture et p[1] l’écriture. Le sens père-vers-fils ne change pas les rôles de ces deux descripteurs."
+  },
+  {
+    "t": "Tubes & IPC",
+    "q": "Le père écrit dans un tube et ferme ensuite p[1]. Le fils lit et conserve par erreur sa propre copie de p[1]. Une fois le tube vidé, que risque-t-il ?",
+    "a": [
+      "Un read bloquant peut attendre au lieu de renvoyer immédiatement 0.",
+      "read renvoie nécessairement 0 car le père a fermé son écriture.",
+      "Le fils reçoit automatiquement SIGKILL.",
+      "p[0] devient automatiquement un descripteur d’écriture."
+    ],
+    "c": 0,
+    "e": "Pour recevoir EOF (read retourne 0), le tube doit être vide et toutes les copies de son extrémité d’écriture doivent être fermées, y compris celle du fils."
+  }
+];
+const letters='ABCD';
+const form=document.getElementById('quiz');
+const host=document.getElementById('questions');
+const nav=document.getElementById('nav');
+let finished=false;
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;}
+function shuffled(n){const order=[...Array(n).keys()];for(let k=n-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[order[k],order[r]]=[order[r],order[k]];}return order;}
+questions.forEach(item=>{item.order=shuffled(item.a.length);});
+const shown=(item,original)=>letters[item.order.indexOf(original)];
+questions.forEach((item,i)=>{
+ const card=el('section','question');card.id='q'+(i+1);
+ const fs=el('fieldset');const legend=el('legend');legend.append(el('span','eyebrow',String(i+1).padStart(2,'0')+' / '+questions.length),document.createTextNode(item.q));fs.append(legend);
+ item.order.forEach((j,pos)=>{const label=el('label');label.dataset.answer=j;const radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=j;label.append(radio,el('span','',letters[pos]+'. '+item.a[j]));fs.append(label);});
+ card.append(fs);host.append(card);const a=el('a','',String(i+1));a.href='#q'+(i+1);a.setAttribute('aria-label','Question '+(i+1));nav.append(a);
+});
+function selection(i){const node=form.querySelector('input[name="q'+i+'"]:checked');return node?Number(node.value):null;}
+form.addEventListener('change',()=>{if(finished)return;let total=0;questions.forEach((_,i)=>{const done=selection(i)!==null;total+=Number(done);nav.children[i].classList.toggle('done',done);});document.getElementById('counter').textContent=total+' / '+questions.length+' réponses';document.getElementById('bar').style.width=(total/questions.length*100)+'%';document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',total);document.getElementById('error').textContent='';});
+form.addEventListener('submit',event=>{
+ event.preventDefault();if(finished)return;
+ const missing=questions.map((_,i)=>selection(i)===null?i:-1).filter(i=>i>=0);
+ if(missing.length){document.getElementById('error').textContent='Il reste '+missing.length+' question(s) sans réponse. Complète-les avant de valider.';document.getElementById('q'+(missing[0]+1)).scrollIntoView({block:'center'});form.querySelector('input[name="q'+missing[0]+'"]').focus({preventScroll:true});return;}
+ finished=true;let score=0;const mistakes=[];const topics={};
+ questions.forEach((item,i)=>{const chosen=selection(i);const right=chosen===item.c;if(right)score++;else mistakes.push({item,i,chosen});if(!topics[item.t])topics[item.t]={ok:0,total:0};topics[item.t].total++;if(right)topics[item.t].ok++;
+ const card=document.getElementById('q'+(i+1));card.querySelectorAll('label').forEach(label=>{const j=Number(label.dataset.answer);if(j===item.c)label.classList.add('correct');if(j===chosen&&!right)label.classList.add('incorrect');});card.querySelectorAll('input').forEach(r=>r.disabled=true);
+ const feedback=el('div','feedback');feedback.append(el('strong',right?'good':'bad',right?'✓ Bonne réponse':'✕ À revoir — bonne réponse : '+shown(item,item.c)),el('p','',item.e));card.append(feedback);nav.children[i].classList.toggle('wrong',!right);nav.children[i].setAttribute('aria-label','Question '+(i+1)+(right?' : juste':' : à revoir'));
+ });
+ document.getElementById('submit').hidden=true;
+ const result=document.getElementById('results');result.hidden=false;result.append(el('span','eyebrow','SÉRIE 03 · BILAN'),Object.assign(el('h2','','Ton bilan ciblé'),{id:'result-title'}),el('div','score',score+' / '+questions.length),el('p','',score===questions.length?'Tout juste ! Renvoie le bilan pour passer à une série plus exigeante.':'Les corrections sont maintenant visibles sous chaque question. Renvoie le bilan ci-dessous pour une prochaine série ciblée.'));
+ const table=el('table');const caption=el('caption','meta','Résultats par thème');table.append(caption);const thead=el('thead');const tr=el('tr');['Thème','Score'].forEach(s=>{const th=el('th','',s);th.scope='col';tr.append(th);});thead.append(tr);table.append(thead);const tbody=el('tbody');Object.entries(topics).forEach(([name,s])=>{const row=el('tr');row.append(el('td','',name),el('td','',s.ok+' / '+s.total));tbody.append(row);});table.append(tbody);result.append(table);
+ let report='R305 — QCM série 03\nScore : '+score+'/'+questions.length+' ('+Math.round(100*score/questions.length)+' %)\n\nPar thème :\n'+Object.entries(topics).map(([name,s])=>'- '+name+' : '+s.ok+'/'+s.total).join('\n');
+ report+='\n\nErreurs à cibler :\n';report+=mistakes.length?mistakes.map(({item,i,chosen})=>'Q'+(i+1)+' ['+item.t+'] '+item.q+'\nMa réponse : '+item.a[chosen]+'\nBonne réponse : '+item.a[item.c]).join('\n\n'):'Aucune. Proposer une série plus difficile avec de nouveaux pièges.';
+ report+='\n\nDemande : crée un nouveau QCM avec de nouvelles questions pour vérifier ma compréhension, en ciblant les erreurs ci-dessus sans recopier simplement les mêmes questions.';
+ const reportLabel=el('label','','Bilan à renvoyer dans la conversation');reportLabel.htmlFor='report';reportLabel.style.border='0';reportLabel.style.padding='0';const area=el('textarea');area.id='report';area.readOnly=true;area.value=report;result.append(reportLabel,area);
+ const actions=el('div','actions');const copy=el('button','','Copier mon bilan');copy.type='button';const download=el('button','secondary','Télécharger le bilan');download.type='button';const status=el('p','notice');status.setAttribute('role','status');
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report);status.textContent='Bilan copié ! Colle-le dans la conversation.';}catch{area.focus();area.select();status.textContent='La copie automatique est indisponible ici. Le texte est sélectionné : utilise Copier ou Ctrl+C / ⌘C.';}});
+ download.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=url;a.download='bilan-r305-serie-03.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});actions.append(copy,download);result.append(actions,status,el('p','notice','Le bilan reste sur ton appareil : rien n’est envoyé automatiquement. Tu peux relire toutes les corrections plus bas.'));result.focus();result.scrollIntoView({block:'start'});
+});
+</script>
+</body>
+</html>
